@@ -45,7 +45,7 @@ async def drata_sidebar(ctx, **kwargs) -> ui.UINode:
                       on_click=ui.Call("__panel__drata_connect_help")),
             ui.Form(action="connect_drata", submit_label="Connect", children=[
                 _field("Account label", ui.Input(param_name="label", placeholder="Acme Corp — Production")),
-                _field("API Token", ui.Input(param_name="api_token", input_type="password", placeholder="Drata Settings > API Keys")),
+                _field("API Token", ui.Input(param_name="api_token", placeholder="Drata Settings > API Keys")),
                 _field("Base URL (optional)", ui.Input(param_name="base_url", placeholder="https://public-api.drata.com")),
             ]),
         ])
