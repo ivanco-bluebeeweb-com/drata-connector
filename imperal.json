@@ -1834,7 +1834,13 @@
                 "type": "string"
               },
               "category": {
+                "default": "",
                 "title": "Category",
+                "type": "string"
+              },
+              "last_review_date": {
+                "default": "",
+                "title": "Last Review Date",
                 "type": "string"
               }
             },
@@ -1844,8 +1850,7 @@
               "status",
               "vendor_id",
               "name",
-              "risk_tier",
-              "category"
+              "risk_tier"
             ],
             "title": "DrataVendor",
             "type": "object",
@@ -2051,7 +2056,13 @@
             "type": "string"
           },
           "category": {
+            "default": "",
             "title": "Category",
+            "type": "string"
+          },
+          "last_review_date": {
+            "default": "",
+            "title": "Last Review Date",
             "type": "string"
           }
         },
@@ -2061,8 +2072,7 @@
           "status",
           "vendor_id",
           "name",
-          "risk_tier",
-          "category"
+          "risk_tier"
         ],
         "title": "DrataVendor",
         "type": "object",
@@ -2190,7 +2200,13 @@
             "type": "string"
           },
           "category": {
+            "default": "",
             "title": "Category",
+            "type": "string"
+          },
+          "last_review_date": {
+            "default": "",
+            "title": "Last Review Date",
             "type": "string"
           }
         },
@@ -2200,8 +2216,7 @@
           "status",
           "vendor_id",
           "name",
-          "risk_tier",
-          "category"
+          "risk_tier"
         ],
         "title": "DrataVendor",
         "type": "object",
@@ -2329,7 +2344,13 @@
             "type": "string"
           },
           "category": {
+            "default": "",
             "title": "Category",
+            "type": "string"
+          },
+          "last_review_date": {
+            "default": "",
+            "title": "Last Review Date",
             "type": "string"
           }
         },
@@ -2339,8 +2360,7 @@
           "status",
           "vendor_id",
           "name",
-          "risk_tier",
-          "category"
+          "risk_tier"
         ],
         "title": "DrataVendor",
         "type": "object",
@@ -2457,6 +2477,11 @@
               },
               "version": {
                 "title": "Version",
+                "type": "string"
+              },
+              "last_updated": {
+                "default": "",
+                "title": "Last Updated",
                 "type": "string"
               }
             },
@@ -2669,6 +2694,11 @@
           },
           "version": {
             "title": "Version",
+            "type": "string"
+          },
+          "last_updated": {
+            "default": "",
+            "title": "Last Updated",
             "type": "string"
           }
         },

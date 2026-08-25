@@ -155,7 +155,8 @@ class DrataVendor(sdl.Entity):
     name: str
     risk_tier: str
     status: str
-    category: str
+    category: str = ""
+    last_review_date: str = ""
 
 
 class VendorList(sdl.Entity):
@@ -168,6 +169,7 @@ class DrataPolicy(sdl.Entity):
     name: str
     version: str
     status: str
+    last_updated: str = ""
 
 
 class PolicyList(sdl.Entity):

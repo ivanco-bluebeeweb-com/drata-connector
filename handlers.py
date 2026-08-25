@@ -108,7 +108,7 @@ def _monitor_entity(m: dict) -> DrataMonitor:
         monitor_id=str(m.get("id", "")),
         name=m.get("name", ""),
         status=m.get("status", ""),
-        frameworks=frameworks,
+        framework=frameworks,
         last_checked=m.get("lastCheckDate", m.get("updatedAt", "")),
     )
 
@@ -148,7 +148,6 @@ def _control_entity(ctl: dict) -> DrataControl:
     return DrataControl(
         control_id=str(ctl.get("id", "")),
         name=ctl.get("name", ""),
-        code=ctl.get("code", ""),
         frameworks=frameworks,
         status=ctl.get("status", ""),
     )
@@ -186,7 +185,7 @@ async def get_control(ctx, params: ControlIdParams) -> ActionResult:
 
 def _framework_entity(f: dict) -> DrataFramework:
     return DrataFramework(
-        framework_tag=f.get("frameworkTag", f.get("tag", "")),
+        framework_id=f.get("frameworkTag", f.get("tag", "")),
         name=f.get("name", ""),
         control_count=len(f.get("controls") or []),
         percent_complete=f.get("percentComplete", f.get("readinessPercent", 0.0)),
@@ -209,13 +208,14 @@ async def list_frameworks(ctx, params: ListFrameworksParams) -> ActionResult:
 # ---- Personnel ----
 
 def _personnel_entity(p: dict) -> DrataPersonnel:
+    onboarded = bool(p.get("isOnboarded", p.get("onboardingCompliant", False)))
+    training_compliant = bool(p.get("isTrainingCompliant", p.get("securityTrainingCompliant", False)))
     return DrataPersonnel(
         personnel_id=str(p.get("id", "")),
-        full_name=(p.get("firstName", "") + " " + p.get("lastName", "")).strip(),
+        name=(p.get("firstName", "") + " " + p.get("lastName", "")).strip(),
         email=p.get("email", ""),
-        employment_status=p.get("employmentStatus", p.get("status", "")),
-        onboarded=bool(p.get("isOnboarded", p.get("onboardingCompliant", False))),
-        training_compliant=bool(p.get("isTrainingCompliant", p.get("securityTrainingCompliant", False))),
+        status=p.get("employmentStatus", p.get("status", "")),
+        is_compliant=onboarded and training_compliant,
     )
 
 
@@ -253,6 +253,7 @@ def _vendor_entity(v: dict) -> DrataVendor:
         name=v.get("name", ""),
         risk_tier=v.get("riskLevel", v.get("riskTier", "")),
         status=v.get("status", v.get("securityReviewStatus", "")),
+        category=v.get("category", ""),
         last_review_date=v.get("lastReviewDate", ""),
     )
 
@@ -359,10 +360,9 @@ async def get_policy(ctx, params: PolicyIdParams) -> ActionResult:
 
 def _evidence_connection_entity(x: dict) -> DrataEvidenceConnection:
     return DrataEvidenceConnection(
-        connection_name=x.get("name", x.get("providerName", "")),
+        name=x.get("name", x.get("providerName", "")),
         provider=x.get("provider", x.get("connectionType", "")),
         status=x.get("status", x.get("connectionStatus", "")),
-        last_synced=x.get("lastSyncedAt", x.get("updatedAt", "")),
     )
 
 
@@ -415,6 +415,6 @@ async def audit_compliance_posture(ctx, params: ConnectionRefParams) -> ActionRe
     return ActionResult.success(data=ComplianceAudit(
         failing_monitors=failing_monitors,
         overdue_vendor_reviews=overdue_vendor_reviews,
-        personnel_with_issues=personnel_with_issues,
+        noncompliant_personnel=personnel_with_issues,
         framework_count=framework_count,
     ))

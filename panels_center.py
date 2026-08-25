@@ -28,7 +28,7 @@ async def drata_overview(ctx, **kwargs) -> ui.UINode:
         ui.Stack(direction="h", gap=4, align="stretch", children=[
             ui.Stat(label="Failing monitors", value=str(d.failing_monitors)),
             ui.Stat(label="Overdue vendor reviews", value=str(d.overdue_vendor_reviews)),
-            ui.Stat(label="Personnel with open items", value=str(d.personnel_with_open_items)),
+            ui.Stat(label="Personnel with open items", value=str(d.noncompliant_personnel)),
             ui.Stat(label="Frameworks tracked", value=str(d.framework_count)),
         ]),
     ])
@@ -43,7 +43,7 @@ async def drata_monitors(ctx, **kwargs) -> ui.UINode:
     result = await h.list_monitors(ctx, ListMonitorsParams(connection_id=connections[0].get("id", "")))
     if not result.success:
         return ui.Alert(type="error", message=f"Could not load monitors: {result.error}")
-    rows = [{"name": m.name, "status": m.status, "frameworks": m.frameworks, "last_checked": m.last_checked} for m in result.data.monitors]
+    rows = [{"name": m.name, "status": m.status, "frameworks": m.framework, "last_checked": m.last_checked} for m in result.data.monitors]
     columns = [
         ui.DataColumn(key="name", label="Monitor"),
         ui.DataColumn(key="status", label="Status"),
@@ -107,15 +107,13 @@ async def drata_personnel(ctx, **kwargs) -> ui.UINode:
     result = await h.list_personnel(ctx, ListPersonnelParams(connection_id=connections[0].get("id", "")))
     if not result.success:
         return ui.Alert(type="error", message=f"Could not load personnel: {result.error}")
-    rows = [{"name": p.full_name, "email": p.email, "status": p.employment_status,
-             "onboarded": "Yes" if p.onboarded else "No",
-             "training": "Yes" if p.training_compliant else "No"} for p in result.data.personnel]
+    rows = [{"name": p.name, "email": p.email, "status": p.status,
+             "compliant": "Yes" if p.is_compliant else "No"} for p in result.data.personnel]
     columns = [
         ui.DataColumn(key="name", label="Name"),
         ui.DataColumn(key="email", label="Email"),
         ui.DataColumn(key="status", label="Employment status"),
-        ui.DataColumn(key="onboarded", label="Onboarded"),
-        ui.DataColumn(key="training", label="Training compliant"),
+        ui.DataColumn(key="compliant", label="Compliant"),
     ]
     return ui.Stack(direction="v", gap=3, align="stretch", children=[
         ui.Header(text="Personnel", level=2),
@@ -176,7 +174,7 @@ async def drata_connections_feed(ctx, **kwargs) -> ui.UINode:
     result = await h.list_connections_feed(ctx, ListConnectionsFeedParams(connection_id=connections[0].get("id", "")))
     if not result.success:
         return ui.Alert(type="error", message=f"Could not load connections: {result.error}")
-    rows = [{"name": c.name, "type": c.connection_type, "status": c.status} for c in result.data.connections]
+    rows = [{"name": c.name, "type": c.provider, "status": c.status} for c in result.data.connections]
     columns = [
         ui.DataColumn(key="name", label="Connection"),
         ui.DataColumn(key="type", label="Type"),
