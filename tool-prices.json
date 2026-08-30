@@ -1,0 +1,20 @@
+{
+  "audit_compliance_posture": 40,
+  "connect_drata": 0,
+  "create_vendor": 16,
+  "disconnect_drata": 0,
+  "get_control": 8,
+  "get_monitor": 8,
+  "get_personnel": 8,
+  "get_policy": 8,
+  "get_vendor": 8,
+  "list_connections": 0,
+  "list_connections_feed": 8,
+  "list_controls": 8,
+  "list_frameworks": 8,
+  "list_monitors": 8,
+  "list_personnel": 8,
+  "list_policies": 8,
+  "list_vendors": 8,
+  "update_vendor": 16
+}
