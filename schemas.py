@@ -92,16 +92,22 @@ class ListConnectionsFeedParams(ConnectionRefParams):
 # ---- SDL entities ----
 
 class DrataConnection(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connection_id: str
     label: str
     base_url: str
 
 
 class ConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[DrataConnection]
 
 
 class DrataMonitor(sdl.Entity):
+    id: str = ""
+    title: str = ""
     monitor_id: str
     name: str
     status: str
@@ -110,11 +116,15 @@ class DrataMonitor(sdl.Entity):
 
 
 class MonitorList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     monitors: list[DrataMonitor]
     total_pages: int
 
 
 class DrataControl(sdl.Entity):
+    id: str = ""
+    title: str = ""
     control_id: str
     name: str
     frameworks: str
@@ -122,11 +132,15 @@ class DrataControl(sdl.Entity):
 
 
 class ControlList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     controls: list[DrataControl]
     total_pages: int
 
 
 class DrataFramework(sdl.Entity):
+    id: str = ""
+    title: str = ""
     framework_id: str
     name: str
     control_count: int
@@ -134,10 +148,14 @@ class DrataFramework(sdl.Entity):
 
 
 class FrameworkList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     frameworks: list[DrataFramework]
 
 
 class DrataPersonnel(sdl.Entity):
+    id: str = ""
+    title: str = ""
     personnel_id: str
     name: str
     email: str
@@ -146,11 +164,15 @@ class DrataPersonnel(sdl.Entity):
 
 
 class PersonnelList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     personnel: list[DrataPersonnel]
     total_pages: int
 
 
 class DrataVendor(sdl.Entity):
+    id: str = ""
+    title: str = ""
     vendor_id: str
     name: str
     risk_tier: str
@@ -160,11 +182,15 @@ class DrataVendor(sdl.Entity):
 
 
 class VendorList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     vendors: list[DrataVendor]
     total_pages: int
 
 
 class DrataPolicy(sdl.Entity):
+    id: str = ""
+    title: str = ""
     policy_id: str
     name: str
     version: str
@@ -173,21 +199,29 @@ class DrataPolicy(sdl.Entity):
 
 
 class PolicyList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     policies: list[DrataPolicy]
     total_pages: int
 
 
 class DrataEvidenceConnection(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str
     provider: str
     status: str
 
 
 class ConnectionsFeedList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[DrataEvidenceConnection]
 
 
 class ComplianceAudit(sdl.Entity):
+    id: str = ""
+    title: str = ""
     failing_monitors: int
     overdue_vendor_reviews: int
     noncompliant_personnel: int
@@ -195,5 +229,7 @@ class ComplianceAudit(sdl.Entity):
 
 
 class DeleteResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connection_id: str
     deleted: bool
