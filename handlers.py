@@ -80,7 +80,7 @@ async def connect_drata(ctx, params: ConnectDrataParams) -> ActionResult:
     }
     connections.append(record)
     await _save_connections(ctx, connections)
-    return ActionResult.success(data=_connection_entity(record))
+    return ActionResult.success(data=_connection_entity(record), summary="Drata connected.")
 
 
 @chat.function("disconnect_drata", "Disconnect a Drata account: deletes only the saved credentials. Nothing in Drata itself is changed.", action_type="write", chain_callable=True, data_model=DeleteResult, event="drata-connector.disconnect_drata", effects=["drata.provider.disconnected"])
@@ -90,14 +90,14 @@ async def disconnect_drata(ctx, params: DisconnectDrataParams) -> ActionResult:
     remaining = [c for c in connections if c.get("id") != params.connection_id]
     deleted = len(remaining) != len(connections)
     await _save_connections(ctx, remaining)
-    return ActionResult.success(data=DeleteResult(connection_id=params.connection_id, deleted=deleted))
+    return ActionResult.success(data=DeleteResult(connection_id=params.connection_id, deleted=deleted), summary="Drata disconnected.")
 
 
 @chat.function("list_connections", "List the connected Drata accounts.", action_type="read", chain_callable=True, data_model=ConnectionList, event="drata-connector.list_connections")
 async def list_connections(ctx, params: NoParams) -> ActionResult:
     """List the connected Drata accounts."""
     connections = await _load_connections(ctx)
-    return ActionResult.success(data=ConnectionList(connections=[_connection_entity(c) for c in connections]))
+    return ActionResult.success(data=ConnectionList(connections=[_connection_entity(c) for c in connections]), summary="Connections listed.")
 
 
 # ---- Monitors ----
@@ -126,7 +126,7 @@ async def list_monitors(ctx, params: ListMonitorsParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=MonitorList(monitors=[_monitor_entity(m) for m in items]))
+    return ActionResult.success(data=MonitorList(monitors=[_monitor_entity(m) for m in items]), summary="Monitors listed.")
 
 
 @chat.function("get_monitor", "Read one Monitor in full by id.", action_type="read", chain_callable=True, data_model=DrataMonitor, event="drata-connector.get_monitor")
@@ -138,7 +138,7 @@ async def get_monitor(ctx, params: MonitorIdParams) -> ActionResult:
         data, _ = await client.request("GET", f"/public/monitors/{params.monitor_id}")
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_monitor_entity(data or {}))
+    return ActionResult.success(data=_monitor_entity(data or {}), summary="Monitor retrieved.")
 
 
 # ---- Controls ----
@@ -166,7 +166,7 @@ async def list_controls(ctx, params: ListControlsParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=ControlList(controls=[_control_entity(x) for x in items]))
+    return ActionResult.success(data=ControlList(controls=[_control_entity(x) for x in items]), summary="Controls listed.")
 
 
 @chat.function("get_control", "Read one Control in full by id.", action_type="read", chain_callable=True, data_model=DrataControl, event="drata-connector.get_control")
@@ -178,7 +178,7 @@ async def get_control(ctx, params: ControlIdParams) -> ActionResult:
         data, _ = await client.request("GET", f"/public/controls/{params.control_id}")
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_control_entity(data or {}))
+    return ActionResult.success(data=_control_entity(data or {}), summary="Control retrieved.")
 
 
 # ---- Frameworks ----
@@ -202,7 +202,7 @@ async def list_frameworks(ctx, params: ListFrameworksParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=FrameworkList(frameworks=[_framework_entity(f) for f in items]))
+    return ActionResult.success(data=FrameworkList(frameworks=[_framework_entity(f) for f in items]), summary="Frameworks listed.")
 
 
 # ---- Personnel ----
@@ -230,7 +230,7 @@ async def list_personnel(ctx, params: ListPersonnelParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=PersonnelList(personnel=[_personnel_entity(p) for p in items]))
+    return ActionResult.success(data=PersonnelList(personnel=[_personnel_entity(p) for p in items]), summary="Personnel listed.")
 
 
 @chat.function("get_personnel", "Read one Personnel record in full by id.", action_type="read", chain_callable=True, data_model=DrataPersonnel, event="drata-connector.get_personnel")
@@ -242,7 +242,7 @@ async def get_personnel(ctx, params: PersonnelIdParams) -> ActionResult:
         data, _ = await client.request("GET", f"/public/personnel/{params.personnel_id}")
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_personnel_entity(data or {}))
+    return ActionResult.success(data=_personnel_entity(data or {}), summary="Personnel retrieved.")
 
 
 # ---- Vendors ----
@@ -269,7 +269,7 @@ async def list_vendors(ctx, params: ListVendorsParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=VendorList(vendors=[_vendor_entity(v) for v in items]))
+    return ActionResult.success(data=VendorList(vendors=[_vendor_entity(v) for v in items]), summary="Vendors listed.")
 
 
 @chat.function("get_vendor", "Read one Vendor risk record in full by id.", action_type="read", chain_callable=True, data_model=DrataVendor, event="drata-connector.get_vendor")
@@ -281,7 +281,7 @@ async def get_vendor(ctx, params: VendorIdParams) -> ActionResult:
         data, _ = await client.request("GET", f"/public/vendors/{params.vendor_id}")
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_vendor_entity(data or {}))
+    return ActionResult.success(data=_vendor_entity(data or {}), summary="Vendor retrieved.")
 
 
 @chat.function("create_vendor", "Register a new Vendor for risk tracking.", action_type="write", chain_callable=True, data_model=DrataVendor, event="drata-connector.create_vendor", effects=["drata.vendor.created"])
@@ -298,7 +298,7 @@ async def create_vendor(ctx, params: CreateVendorParams) -> ActionResult:
         data, _ = await client.request("POST", "/public/vendors", json_body=body)
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_vendor_entity(data or {}))
+    return ActionResult.success(data=_vendor_entity(data or {}), summary="Vendor created.")
 
 
 @chat.function("update_vendor", "Update selected fields of an existing Vendor (risk tier, review status). Only given fields change.", action_type="write", chain_callable=True, data_model=DrataVendor, event="drata-connector.update_vendor", effects=["drata.vendor.updated"])
@@ -315,7 +315,7 @@ async def update_vendor(ctx, params: UpdateVendorParams) -> ActionResult:
         data, _ = await client.request("PATCH", f"/public/vendors/{params.vendor_id}", json_body=body)
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_vendor_entity(data or {}))
+    return ActionResult.success(data=_vendor_entity(data or {}), summary="Vendor updated.")
 
 
 # ---- Policies ----
@@ -341,7 +341,7 @@ async def list_policies(ctx, params: ListPoliciesParams) -> ActionResult:
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=PolicyList(policies=[_policy_entity(p) for p in items]))
+    return ActionResult.success(data=PolicyList(policies=[_policy_entity(p) for p in items]), summary="Policies listed.")
 
 
 @chat.function("get_policy", "Read one Policy document in full by id.", action_type="read", chain_callable=True, data_model=DrataPolicy, event="drata-connector.get_policy")
@@ -353,7 +353,7 @@ async def get_policy(ctx, params: PolicyIdParams) -> ActionResult:
         data, _ = await client.request("GET", f"/public/policies/{params.policy_id}")
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
-    return ActionResult.success(data=_policy_entity(data or {}))
+    return ActionResult.success(data=_policy_entity(data or {}), summary="Policy retrieved.")
 
 
 # ---- Connections feed (evidence sources) ----
@@ -376,7 +376,7 @@ async def list_connections_feed(ctx, params: ListConnectionsFeedParams) -> Actio
     except dc.DrataError as exc:
         return ActionResult.error(str(exc), retryable=exc.retryable)
     items = (data or {}).get("data", data if isinstance(data, list) else [])
-    return ActionResult.success(data=ConnectionsFeedList(connections=[_evidence_connection_entity(x) for x in items]))
+    return ActionResult.success(data=ConnectionsFeedList(connections=[_evidence_connection_entity(x) for x in items]), summary="Connections feed listed.")
 
 
 # ---- Aggregated audit report ----
@@ -417,4 +417,4 @@ async def audit_compliance_posture(ctx, params: ConnectionRefParams) -> ActionRe
         overdue_vendor_reviews=overdue_vendor_reviews,
         noncompliant_personnel=personnel_with_issues,
         framework_count=framework_count,
-    ))
+    ), summary="Compliance posture audit ready.")
