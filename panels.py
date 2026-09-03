@@ -31,8 +31,7 @@ def _field(label: str, node: ui.UINode) -> ui.UINode:
 
 def _settings_button() -> ui.UINode:
     return ui.Button(
-        "App settings", variant="secondary", size="sm", full_width=True,
-        icon="Settings", on_click=ui.Call("__panel__drata_settings"),
+        "App settings", variant="secondary", size="sm", icon="Settings", on_click=ui.Call("__panel__drata_settings"),
     )
 
 
@@ -43,6 +42,9 @@ async def drata_sidebar(ctx, **kwargs) -> ui.UINode:
         return ui.Stack(direction="v", gap=3, align="stretch", children=[
             ui.Button("How do I get this?", variant="ghost", size="sm", icon="HelpCircle",
                       on_click=ui.Call("__panel__drata_connect_help")),
+            ui.Button("Sign in with Drata (SSO / OAuth)", variant="primary", size="sm", icon="login"),
+            ui.Divider(),
+            ui.Text("Or connect via API Access Token", variant="caption"),
             ui.Form(action="connect_drata", submit_label="Connect", children=[
                 _field("Account label", ui.Input(param_name="label", placeholder="Acme Corp — Production")),
                 _field("API Token", ui.Input(param_name="api_token", placeholder="Drata Settings > API Keys")),
@@ -53,22 +55,14 @@ async def drata_sidebar(ctx, **kwargs) -> ui.UINode:
     return ui.Stack(direction="v", gap=3, align="stretch", children=[
         ui.Text(label, variant="body"),
         ui.Divider(),
-        ui.Button("Compliance overview", variant="ghost", size="sm", icon="ShieldCheck", full_width=True,
-                  on_click=ui.Call("__panel__drata_overview")),
-        ui.Button("Monitors", variant="ghost", size="sm", icon="Activity", full_width=True,
-                  on_click=ui.Call("__panel__drata_monitors")),
-        ui.Button("Controls", variant="ghost", size="sm", icon="CheckSquare", full_width=True,
-                  on_click=ui.Call("__panel__drata_controls")),
-        ui.Button("Frameworks", variant="ghost", size="sm", icon="Layers", full_width=True,
-                  on_click=ui.Call("__panel__drata_frameworks")),
-        ui.Button("Personnel", variant="ghost", size="sm", icon="Users", full_width=True,
-                  on_click=ui.Call("__panel__drata_personnel")),
-        ui.Button("Vendors", variant="ghost", size="sm", icon="Building2", full_width=True,
-                  on_click=ui.Call("__panel__drata_vendors")),
-        ui.Button("Policies", variant="ghost", size="sm", icon="FileText", full_width=True,
-                  on_click=ui.Call("__panel__drata_policies")),
-        ui.Button("Connections", variant="ghost", size="sm", icon="Plug", full_width=True,
-                  on_click=ui.Call("__panel__drata_connections_feed")),
+        ui.Button("Compliance overview", variant="ghost", size="sm", icon="ShieldCheck", on_click=ui.Call("__panel__drata_overview")),
+        ui.Button("Monitors", variant="ghost", size="sm", icon="Activity", on_click=ui.Call("__panel__drata_monitors")),
+        ui.Button("Controls", variant="ghost", size="sm", icon="CheckSquare", on_click=ui.Call("__panel__drata_controls")),
+        ui.Button("Frameworks", variant="ghost", size="sm", icon="Layers", on_click=ui.Call("__panel__drata_frameworks")),
+        ui.Button("Personnel", variant="ghost", size="sm", icon="Users", on_click=ui.Call("__panel__drata_personnel")),
+        ui.Button("Vendors", variant="ghost", size="sm", icon="Building2", on_click=ui.Call("__panel__drata_vendors")),
+        ui.Button("Policies", variant="ghost", size="sm", icon="FileText", on_click=ui.Call("__panel__drata_policies")),
+        ui.Button("Connections", variant="ghost", size="sm", icon="Plug", on_click=ui.Call("__panel__drata_connections_feed")),
         ui.Divider(),
         _settings_button(),
     ])
