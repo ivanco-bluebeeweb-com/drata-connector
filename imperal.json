@@ -3170,5 +3170,37 @@
       "refresh": "manual",
       "center_overlay": true
     }
-  ]
+  ],
+  "pricing": {
+    "model": "per_action",
+    "currency": "credits",
+    "monthly_price": 0,
+    "free_tools": [
+      "connect_drata",
+      "disconnect_drata",
+      "list_connections",
+      "list_connections_feed"
+    ],
+    "tool_prices": {
+      "connect_drata": 0,
+      "disconnect_drata": 0,
+      "list_connections": 0,
+      "list_monitors": 8,
+      "get_monitor": 8,
+      "list_controls": 8,
+      "get_control": 8,
+      "list_frameworks": 8,
+      "list_personnel": 8,
+      "get_personnel": 8,
+      "list_vendors": 8,
+      "get_vendor": 8,
+      "create_vendor": 16,
+      "update_vendor": 16,
+      "list_policies": 8,
+      "get_policy": 8,
+      "list_connections_feed": 0,
+      "audit_compliance_posture": 20
+    },
+    "notes": "Standard platform scale {0, 8, 16, 20, 40}. 0 = access setup and harmless discovery. 8 = read/list/search. 16 = standard single mutation/CRUD. 20 = bulk or heavy audit operation."
+  }
 }
